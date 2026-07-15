@@ -13,6 +13,11 @@ public class StorageService {
     private final Map<UUID, Product> products;
     private final Map<UUID, Article> articles;
 
+    private static final UUID ID_SMARTPHONE = UUID.fromString("00000000-0000-0000-0000-000000000001");
+    private static final UUID ID_LAPTOP = UUID.fromString("00000000-0000-0000-0000-000000000002");
+    private static final UUID ID_HEADPHONES = UUID.fromString("00000000-0000-0000-0000-000000000003");
+    private static final UUID ID_ARTICLE = UUID.fromString("00000000-0000-0000-0000-000000000004");
+
     public StorageService() {
         this.products = new HashMap<>();
         this.articles = new HashMap<>();
@@ -20,16 +25,12 @@ public class StorageService {
     }
 
     private void loadTestData() {
-        UUID id1 = UUID.randomUUID();
-        UUID id2 = UUID.randomUUID();
-        UUID id3 = UUID.randomUUID();
-        UUID id4 = UUID.randomUUID();
 
-        products.put(id1, new SimpleProduct(id1, "Смартфон", 25000));
-        products.put(id2, new DiscountedProduct(id2, "Ноутбук", 50000, 15));
-        products.put(id3, new FixPriceProduct(id3, "Наушники"));
+        products.put(ID_SMARTPHONE, new SimpleProduct(ID_SMARTPHONE, "Смартфон", 25000));
+        products.put(ID_LAPTOP, new DiscountedProduct(ID_LAPTOP, "Ноутбук", 50000, 15));
+        products.put(ID_HEADPHONES, new FixPriceProduct(ID_HEADPHONES, "Наушники"));
 
-        articles.put(id4, new Article(id4, "Обзор смартфонов", "В этом обзоре рассмотрим лучшие смартфоны 2024 года"));
+        articles.put(ID_ARTICLE, new Article(ID_ARTICLE, "Обзор смартфонов", "В этом обзоре рассмотрим лучшие смартфоны 2024 года"));
     }
 
     public Collection<Product> getAllProducts() {
@@ -45,6 +46,9 @@ public class StorageService {
         all.addAll(products.values());
         all.addAll(articles.values());
         return Collections.unmodifiableList(all);
+    }
+    public Optional<Product> getProductById(UUID id) {
+        return Optional.ofNullable(products.get(id));
     }
 }
 

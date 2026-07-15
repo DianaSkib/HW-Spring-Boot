@@ -9,14 +9,12 @@ public abstract class Product implements Searchable {
     private final String name;
     private final int price;
 
-    // Конструктор
     public Product(UUID id, String name, int price) {
         this.id = id;
         this.name = name;
         this.price = price;
     }
 
-    // Геттеры (вместо @Getter)
     public UUID getId() { return id; }
     public String getName() { return name; }
     public int getPrice() { return price; }
