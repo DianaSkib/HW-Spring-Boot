@@ -1,5 +1,6 @@
 package org.skypro.skyshop.service;
 
+import org.skypro.skyshop.exception.NoSuchProductException;
 import org.skypro.skyshop.model.basket.BasketItem;
 import org.skypro.skyshop.model.basket.ProductBasket;
 import org.skypro.skyshop.model.basket.UserBasket;
@@ -21,9 +22,7 @@ public class BasketService {
     }
 
     public void addProductToBasket(UUID id) {
-        if (!storageService.getProductById(id).isPresent()) {
-            throw new IllegalArgumentException("Товар с таким ID не найден");
-        }
+        storageService.getProductById(id);
         productBasket.addProduct(id);
     }
 
