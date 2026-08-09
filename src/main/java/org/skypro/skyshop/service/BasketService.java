@@ -22,7 +22,7 @@ public class BasketService {
     }
 
     public void addProductToBasket(UUID id) {
-        storageService.getProductById(id);
+        storageService.getProductById(id); // проверяем существование
         productBasket.addProduct(id);
     }
 
@@ -30,11 +30,11 @@ public class BasketService {
         return new UserBasket(
                 productBasket.getItems().entrySet().stream()
                         .map(entry -> {
-                            Product product = storageService.getProductById(entry.getKey())
-                                    .orElseThrow(() -> new IllegalStateException("Товар отсутствует в хранилище"));
+                            Product product = storageService.getProductById(entry.getKey());
                             return new BasketItem(product, entry.getValue());
                         })
                         .collect(Collectors.toList())
         );
     }
 }
+

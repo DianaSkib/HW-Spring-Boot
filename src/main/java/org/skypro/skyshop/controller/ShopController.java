@@ -7,6 +7,8 @@ import org.skypro.skyshop.model.basket.UserBasket;
 import org.skypro.skyshop.service.StorageService;
 import org.skypro.skyshop.service.SearchService;
 import org.skypro.skyshop.service.BasketService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
@@ -40,10 +42,10 @@ public class ShopController {
         return searchService.search(pattern);
     }
 
-    @GetMapping("/basket/{id}")
-    public String addProduct(@PathVariable("id") UUID id) {
+    @PostMapping("/basket/{id}")
+    public ResponseEntity<String> addProduct(@PathVariable("id") UUID id) {
         basketService.addProductToBasket(id);
-        return "Продукт успешно добавлен";
+        return ResponseEntity.status(HttpStatus.CREATED).body("Продукт успешно добавлен");
     }
 
     @GetMapping("/basket")

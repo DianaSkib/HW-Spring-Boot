@@ -48,11 +48,11 @@ public class StorageService {
         all.addAll(articles.values());
         return Collections.unmodifiableList(all);
     }
-    public Optional<Product> getProductById(UUID id) {
+    public Product getProductById(UUID id) {
         Product product = products.get(id);
         if (product == null) {
             throw new NoSuchProductException("Товар с ID " + id + " не найден");
         }
-        return Optional.of(product);
+        return product;
     }
 }
